@@ -20,14 +20,14 @@ On peut séparer le système d'étude en trois différents paramètres à simule
 - Bactéries : $b(x,y,t)$. Elles seront considérée ponctuelles. On ne prendra pas en compte leur multiplication ou la mort cellulaire.
 
 **Pour chaques paramètres, il faut vérifier l'ordre de grandeur**. Il faudra aussi **vérifier les constantes relatives à la diffusion de chaques paramètres**. En effet, si la déplétion de nutriment se fait autours d'une bactérie sur une échelle bien inférieure à la bactérie, alors la concentration en nutriment est la même pour le reste des bactéries. Dans la variation temporelle de la concentration en nutriment : 
-$$\frac{\partial n(x,y,t)}{\partial t} = D_n \nabla^2 n(x,y,t) - f_c(x,y,t)$$
+$$\frac{\partial n(x,y,t)}{\partial t} = D_n \Delta^2 n(x,y,t) - f_c(x,y,t)$$
 Avec $f_c(x,y,t)$ la fonction de "consommation" en nutriment. On devra donc comparer les termes de diffusion et de consommation pour savoir comment évolue les différents paramètres. 
 
 On devra aussi imposer des conditions aux bord, notamment des conditions sur les flux et les concentrations (par exemple, concentration  nulle aux bords). 
 
 **Première étape : simuler à une dimension une source de d'EPS à z=0 pour lesquelles :**
 
-$$\frac{\partial n(x,t)}{\partial t} = D_n \nabla^2 n(x,t)\,,\,n(0, 0)=1$$
+$$\frac{\partial n(x,t)}{\partial t} = D_n \Delta^2 n(x,t)\,,\,n(0, 0)=1$$
 
 #### Un mot sur la méthode d'euler ou le RK4 : 
 La méthode d'Euler est une méthode d'intégration numérique qui permet la résolution d'edo. Elle repose sur la décomposition de la dérivé suivant un développement de Taylor : 
@@ -128,4 +128,37 @@ On peut esquisser la forme de l'énergie de dépletion entre deux bactéries sui
 Il faudrait faire cette simulation sur un grille de taille $N \times N$ sur laquell, on place une bactérie en son centre. Enfin, on fait tourner un algorithme qui calcule $V_eff$ pour toutes les positions d'une certaine bactérie virtuelle.
 
 Ce résultat donnera un tableau de taille $N \times N \times D$ ($D$ pour chaque angles d'orientation entre les deux bactéries) qui sera un calcul du volume effectif que l'on pourra utiliser tel quel dans le modèle. Ces calculs seront "préalables" afin que la simulation des pairs d'interractions ou du champs soient plus rapides et moins coûteux. 
+
+## Séance 3 
+
+### --- Résolution de l'équation de diffusion ---
+
+Continuation du Notebook `Diffisuon.ipynb` et résolution de l'équation de diffusion simple, puis avec une source type Dirac : 
+
+$$\partal_t\rho = D\Delta\rho + S\delta_{\vec{r}} $$
+
+Un autre source peut être réfinie comme une somme de Dirac à plusieurs endroits. S est un paramètre du système comme D. 
+
+### --- Discussion avec C. Deroulers ---
+
+#### Au sujet des conditions aux bords
+
+Dans le Notebook `Diffisuon.ipynb`, les conditions aux bord périodiques ont été mise en place. On boucle l'espace en $x$ pour faire écoluer le système sur un cercle (ou sur un tore dans le cas de la diffusion à deux dimensions). On remarque que les conditions aux bords périodiques peuvent être codées suivants plsuieurs protocoles : 
+- Utiliser `rho[(j+1)%N]` dans le cas de double boucles (boucle sur le temps et l'espace). Permet d'avoir `rho[0]=rho[N]`. 
+- Utiliser `np.append()` comme au début du notebook pour créer les tableaux qui ont subis un shift. La fonction `np.roll()` a le même résultat avec moins d'efforts. 
+- Pour une simulation en 2 dimension, `np.roll()` semble une bonne solution à condition de shift les données suivants es axes bien précis à ajouter en argument à la fonction. 
+
+Pour ce qui est de la vitesse de calcul, l'utilisation de `np.roll()` et des boucles en C reviennent à la même chose. En effet, c'est les boucles python qui prennent beaucoup de temps pour la vérification de chaques types de variables à chaques étapes, alors que `np.roll()` prends en argument des tableaux entiers (bien plus définis).
+
+Pour les conditions aux bords non périodiques (définition d'une boîte), on prends en compte que physiquement, le flux à travers la boîte doit être nul ($\vec{j}=0$). On sait que le flux $\vec{j}$ est l'opposé du gradient de la densité. Afin d'être sûr que $\vec{j}=0$, on assure le calcul de la densité entre les indices 1 et N-1, on force la valeur à 0 et N égale à celle à 1 et N-1. Cela permet d'avoir un gradient nul. Afin d'être plus précis et propre dans la définition du gradient nul, on peut ajouter deux lignes virtuelles (avoir un tableaux de N+2 valeurs) pour copier une seconde fois la valeur à 0 et N. Le gradent entre ces trois valeurs (-1, 0 et 1) est donc nul et le flux nul est assuré.   
+
+#### Au sujet du calcul du volume d'intersection (idée de l'interséance 2)
+
+Le volume d'interse'ction entre deux éllipsoïdes peut être calculé en amont via une tabulation de fonction. Là, on devras faire des simulations et en déduire l'aire d'intersection suivant la distance entre deux éllipsoïdes et leur orientation respective. 
+
+Cette tabulation permettrait un gain de temps de calcul dans le cas où ce calcul serait trop gourmand. Sinon, une formule pourrait être trouvée en utilisant des formules mathématiques trouvées dans des papiers. 
+
+En vérifiant que les éllipse ne sont pas trop loin (volume nul) ou trop proches (éllipses qui se chavauchent), on pourrait avoir le calcul du volume entre deux shpéroïdes de demis axes $a+R_g$ et $b+R_g$. 
+
+
 
