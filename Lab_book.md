@@ -135,7 +135,7 @@ Ce résultat donnera un tableau de taille $N \times N \times D$ ($D$ pour chaque
 
 Continuation du Notebook `Diffisuon.ipynb` et résolution de l'équation de diffusion simple, puis avec une source type Dirac : 
 
-$$\partal_t\rho = D\Delta\rho + S\delta_{\vec{r}} $$
+$$\partial_t\rho = D\Delta\rho + S\delta_{\vec{r}} $$
 
 Un autre source peut être réfinie comme une somme de Dirac à plusieurs endroits. S est un paramètre du système comme D. 
 
@@ -158,7 +158,60 @@ Le volume d'interse'ction entre deux éllipsoïdes peut être calculé en amont 
 
 Cette tabulation permettrait un gain de temps de calcul dans le cas où ce calcul serait trop gourmand. Sinon, une formule pourrait être trouvée en utilisant des formules mathématiques trouvées dans des papiers. 
 
-En vérifiant que les éllipse ne sont pas trop loin (volume nul) ou trop proches (éllipses qui se chavauchent), on pourrait avoir le calcul du volume entre deux shpéroïdes de demis axes $a+R_g$ et $b+R_g$. 
+En vérifiant que les éllipse ne sont pas trop loin (volume nul) ou trop proches (éllipses qui se chavauchent), on pourrait avoir le calcul du volume entre deux sphéroïdes de demis axes $a+R_g$ et $b+R_g$. 
 
+## Séance 4
+
+### --- Recherches bibliographiques sur les volumes d'intersections de deux ellipsoïdes ---
+
+On pourrait s'inspirer de l'article de Hughes&Chraibi pour calculer l'aire de l'intersection de deux ellipsoïdes. Mais je le trouve beaucoup trop compliqué et une formule n'apparaît pas de leur travail qui reste de la simulation. 
+
+Je voudrais une formule "simple" prenant en compte les demis axes $a+R_g$ et $b+R_g$ à une distance $d$ et un angle relatif de $\theta$.
+
+### --- Création de Ellipsoide.ipynb pour la manipulation d'ellipses et pour le calcul de l'aire de recouvrement. ---
+
+## Séance 5 
+
+### --- Equations des ellipses --- 
+
+Pour une ellipse de centre $x_0, y_0$, d'orientation $\theta$, et de demis axes $a$ et $b$ : 
+
+$$\frac{[(x-x_0)\cos(\theta) + (y-y_0)\sin(\theta)]^2}{a^2} + \frac{[(x-x_0)\sin(\theta) - (y-y_0)\cos(\theta)]^2}{b^2} = 1$$
+
+Et dans le cas d'une paramétrisation : 
+
+$$x(t) =  \\ y(t)= $$
+
+Cela nous servira a tracer des ellipses et il faut quand même réfléchir à diminuer le nombre de paramètres en prenant en compte le rapport d'aspect $R=a/b$ 
+
+### --- Question - Quand deux ellipsoïdes commencent-ils à se recouvrir ? ---
+
+Vidéo à propos de l'algoritme de GJK (Gilbert Johnson Keerthi) : https://www.youtube.com/watch?v=ajv46BSqcK4
+
+## Séance 6 
+
+### --- Mise en commun des codes par push sur la branche de Luca ---
+
+### --- Discution avec C. Deroulers --- 
+
+#### À propos des résultats préliminaires 
+
+Il serait judicieux de commencer à se concentrer à faire marcher un algorithme dans le cadre de disques (ronds) sans passer par des ellipses pour le moment. Dans ce cadre là, une organisation de plus grande compacité serait la formation de motifs hexagonaux. 
+
+Pour plus tard, après l'obtention des résultats dans le cadre du cercle (pour lequel les aires de recouvrements et les distances minimales de contact sont bien connues), on pourra envisager de représenter les bactéries comme des segments ou des rectangles à fort rapport d'aspect. 
+
+#### À Propos des forces et des équations à prendre en compte
+
+Une approximation en régime sur-amorti peut être possible car les effets visquex sont prépondérants dans le système. Donc on peut négliger le terme d'inertie $m\vec{a}$. Ainsi, on aurait un système tel que :
+
+$$\gamma \vec{v} = \vec{F}_{depl} - \vec{F}_{repuls} + noise$$
+
+Où on a les force de dépletion et de répulsions, du même type mais à opposer. Les forces de répulsions aident à avoir une meilleure dynamique de rebonds entre particules sans avoir de règles strictes qui pourrait amener à des problèmes dans la simulation. 
+
+#### Note : Luca commencera à implémenter ces forces répulsives dans le bilard qu'il a déjà fait. 
+
+## Séance 7 
+
+### --- Trouver la formule d'intersection entre deux cercles de rayon R ---
 
 
