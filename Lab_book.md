@@ -212,6 +212,32 @@ Où on a les force de dépletion et de répulsions, du même type mais à oppose
 
 ## Séance 7 
 
-### --- Trouver la formule d'intersection entre deux cercles de rayon R ---
+### --- Trouver la formule de l'aire d'intersection entre deux cercles de rayon R ---
+
+Pour deux cercles de rayons $R_1$ et $R_2$ et de centre $(x_1, y_1)$ et $(x_2,y_2)$ on a une conditions de contact des deux cercles tel que la distance des centre $D=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}$: 
+
+$$ D < R_1 + R_2$$
+
+L'aire de recouvrement de ces deux cercles est alors : 
+
+$$A = R_1^2\arccos\left(\frac{D^2 + R_1^2 - R_2^2}{2DR_1}\right)+ R_2^2\arccos\left(\frac{D^2 + R_2^2 - R_1^2}{2DR_2}\right) \\- \frac{1}{2}\sqrt{(D+R_1-R_2)(D-R_1+R_2)(-D+R_1+R_2)(D+R_1+R_2)}$$
+
+Pour des cercles de même rayon $R_1=R_2=R$ on a donc $D<2R$ et l'aire peut être simplifiée à : 
+
+$$A(R,D) = 2R^2\arccos\left(\frac{D}{2R}\right) - \frac{D}{2}\sqrt{4R^2-D^2}$$
+
+Cette aire intervient directement dans le calcul de l'énergie de déplétion $U_d \approx nk_bTA(R,D)$ de laquelle on déduira la force de déplétion par une dérivation suivant $r$ (ici la distance entre deux particules $D$). on pourra donc en déduire que : 
+
+$$\frac{\partial A}{\partial r}(R=cte) = - \sqrt{4R^2-r^2}$$
+
+L'équation de Langevin correspondante est donc : 
+
+$$\frac{d\vec{r}}{dt} = \frac{1}{\gamma} (\vec{F}_d + \vec{F}_r) + \eta(t)$$
+
+Avec $\eta(t)$ un bruit gaussien sur les 2 directions de l'espace. Comme on l'a dit, la force de dépletion peut être déduite de $\frac{\partial A}{\partial r}$ mais la force de répultion qui doit venir du fait de la non-coincidence des bactéries aura une autre forme. 
+
+- Essayer un potentiel harmonique avec une très grosse raideur. $U\approx k(r-2R)^2$ qui s'annule en $2R$ et est fixé à 0 au delà. il permet, associé au potentiel de dépletion d'avoir un minimum d'énergie pour la valeur $2R$. 
+
+- Voir pour un contact de Hertz entre deux solide et en déduire l'énergie potentielle de répultion (depuis la déformation ?) C'est à creuser. 
 
 
