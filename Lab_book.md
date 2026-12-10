@@ -158,7 +158,14 @@ Le volume d'interse'ction entre deux éllipsoïdes peut être calculé en amont 
 
 Cette tabulation permettrait un gain de temps de calcul dans le cas où ce calcul serait trop gourmand. Sinon, une formule pourrait être trouvée en utilisant des formules mathématiques trouvées dans des papiers. 
 
-En vérifiant que les éllipse ne sont pas trop loin (volume nul) ou trop proches (éllipses qui se chavauchent), on pourrait avoir le calcul du volume entre deux sphéroïdes de demis axes $a+R_g$ et $b+R_g$. 
+En vérifiant que les éllipse ne sont pas trop loin (volume nul) ou trop proches (éllipses qui se chavauchent), on pourrait avoir le calcul du volume entre deux sphéroïdes de demis axes $a+R_g$ et $b+R_g$.
+
+## Interséance 3
+
+### --- Création du fichier `Animation_diffusion_2D.py` ---
+
+Fichier qui prends les résultats du notebook de la diffusion pour mettre en animation, me sert à comprendre comment utiliser le module animation de matplotlib. 
+
 
 ## Séance 4
 
@@ -180,7 +187,7 @@ $$\frac{[(x-x_0)\cos(\theta) + (y-y_0)\sin(\theta)]^2}{a^2} + \frac{[(x-x_0)\sin
 
 Et dans le cas d'une paramétrisation : 
 
-$$x(t) =  \\ y(t)= $$
+$$x(t) = a\cos(\theta)\cos(t) - b\sin(\theta)\sin(t) + x_0 \\ y(t)= a\sin(\theta)\cos(t) - b\cos(\theta)\sin(t) + x_0$$
 
 Cela nous servira a tracer des ellipses et il faut quand même réfléchir à diminuer le nombre de paramètres en prenant en compte le rapport d'aspect $R=a/b$ 
 
@@ -240,4 +247,26 @@ Avec $\eta(t)$ un bruit gaussien sur les 2 directions de l'espace. Comme on l'a 
 
 - Voir pour un contact de Hertz entre deux solide et en déduire l'énergie potentielle de répultion (depuis la déformation ?) C'est à creuser. 
 
+## Interséance 7 
 
+### --- Création de `Potentiels.ipynb` pour la comparaison des différents potentiels discutés précédemment. 
+
+Potentiel harmonique $k(d-2R)^2$ : Bonne connexion au potentiel de dépletion grâce à son zéro à $2R$ (et sa dérivée nulle). Bonne analogie biologique en considérant les particules comme des objets élastiques (deux resorts). On pourait aller plus loin en cherchant un contact de Hertz entre les deux et en déduire les contraintes et forces associées. 
+
+Potentiel de répulsion $\approx k\left(\frac{2R}{d}\right)^{12}$ : Saut (discontinuité) avec le potentiel de dépletion mais rattrape toujours le potentiel harmonique à un moment. 
+
+Remarque : Je pense opter pour un potentiel de répulsion pour éviter de devoir mettre des constantes de raideurs k extrèmes (harmonique est plus "pentues" que la repulsion seulement si la valeur de k est $>10^5$)
+
+## Séance 8
+
+### --- Construction de l'algorithme de simulation avec les fonctions à utiliser ---
+
+Construction d'un algorithme permettant de calculer les trajectoires de N bactéries sur $N_step$ pas de temps. Pour cela, définitions de fonctions qui pourront s'appeler et résoudre le problème (dans le fichier `Fonction.py`) : 
+-  `force_ij` : Retourne la force (fx,fy) que la bactérie j exerce sur la bactérie i. Sa complexité doit être $O(N)$ (pas de boucle).
+- `all_force` : Retourne le tableau de la somme des forces exercées sur chaque bactéries. Contient 2 boucles est de complexité $O(N^2)$. 
+- `time_step_euler` : Retourne le tableau des positions au temps t+1 et celui de la somme des forces exercées sur chaque bactéries. Elle appelle les autres fonction donc je pense qu'elle a une complexité de $O(N^2)$.
+- `resolution` : Retourne le tableau des positions et des forces à tout temps pour une simulation de N bactéries à Nstep de temps. Complexité $O(N^2N_{step})$. Il initie aussi les $N^2$ bactéries sur une grille toutes identiquement espacées de $3R$.
+
+### --- Essais de l'algorithme avec une définition minimale des paramètres ---
+
+Création du fichier `Simulation_area.py` qui permet de définir les paramètres et faire tourner des simulations. 
