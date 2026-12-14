@@ -28,7 +28,7 @@ def force_ij(r1, r2, n, kbT, R, Rg, k):
     d = np.linalg.norm(r1-r2)   # Distance entre les centres de bactéries
     vec_12 = (r2-r1)/d          # Vecteur unitaire
     if d<2*R :
-        return - (2*k*((2*R/(d))**12) )*vec_12              # Potentiel de répulsion ~1/r^12
+        return - (12*k*(((2*R)**12/((d-1.5*R)**13))) )*vec_12              # Potentiel de répulsion ~1/r^12
     else : 
         return + n*kbT*np.sqrt(4*(R+Rg)**2 - d**2)*vec_12   # Potentiel de déplétion (source : article)
 
@@ -118,8 +118,8 @@ def resolution(N, Nstep, dt=0.01, n=1, kbT=1, R=1, Rg=0.2, k=1, gamma=1):
     r[:, :2, 0] = np.array([grid[0], grid[1]]).reshape(2, N*N).T    # Initialisation de r comme [x, y, fx, fy]xN²xNstep
 
     for t in range(Nstep-1):
-        r[:, :2, t+1], r[:, 2:, t]  = time_step_euler(r[:, :2, t], dt, n)   # Actualisation de r
-        if t % (Nstep//10) == 0 :
-            print(t, "Step : Done !")   # Suivi de la simulation
+        r[:, :2, t+1], r[:, 2:, t]  = time_step_euler(r[:, :2, t], dt, n, kbT=kbT, R=R, Rg=Rg, k=k, gamma=gamma)   # Actualisation de r
+        if t % (Nstep//5) == 0 :
+            print(t/Nstep*100, "% Done")   # Suivi de la simulation
     return r
 

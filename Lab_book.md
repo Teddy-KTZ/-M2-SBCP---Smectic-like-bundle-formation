@@ -255,7 +255,7 @@ Potentiel harmonique $k(d-2R)^2$ : Bonne connexion au potentiel de dépletion gr
 
 Potentiel de répulsion $\approx k\left(\frac{2R}{d}\right)^{12}$ : Saut (discontinuité) avec le potentiel de dépletion mais rattrape toujours le potentiel harmonique à un moment. 
 
-Remarque : Je pense opter pour un potentiel de répulsion pour éviter de devoir mettre des constantes de raideurs k extrèmes (harmonique est plus "pentues" que la repulsion seulement si la valeur de k est $>10^5$)
+Remarque : Je pense opter pour un potentiel de répulsion pour éviter de devoir mettre des constantes de raideurs k extrêmes (harmonique est plus "pentues" que la repulsion seulement si la valeur de k est $>10^5$)
 
 ## Séance 8
 
